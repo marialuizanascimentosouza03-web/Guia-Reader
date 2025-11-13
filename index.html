@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Leitor de Guias — Azul Corporativo</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- PDF.js from CDN -->
+  <script src="https://unpkg.com/pdfjs-dist@3.8.162/build/pdf.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="brand">
+        <h1>Leitor de Guias</h1>
+        <p class="subtitle">Envie uma guia e extraia coordenadas (X, Y, largura, altura)</p>
+      </div>
+      <div class="brand-icon">💳</div>
+    </header>
+
+    <section class="card-area">
+      <div class="card-select">
+        <h2>Escolha o tipo de guia</h2>
+        <div id="cards" class="cards-grid" role="list"></div>
+      </div>
+
+      <div class="card-upload">
+        <label for="file" class="upload-btn">📁 Selecione o PDF</label>
+        <input id="file" type="file" accept="application/pdf" />
+        <div class="preview" id="preview">Nenhum arquivo selecionado</div>
+        <button id="processBtn" class="process-btn" disabled>Extrair coordenadas</button>
+      </div>
+    </section>
+
+    <section class="results">
+      <h3>Coordenadas identificadas</h3>
+      <div class="table-wrap">
+        <table id="coordsTable">
+          <thead>
+            <tr><th>Texto</th><th>X</th><th>Y</th><th>Largura</th><th>Altura</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Coordenadas da Guia • 2025</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
